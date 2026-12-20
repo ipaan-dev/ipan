@@ -1,0 +1,154 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #030003;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+.scene {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(
+    circle,
+    #25000f 0%,
+    #0a0005 50%,
+    #000000 100%
+  );
+}
+
+svg {
+  width: 90%;
+  max-width: 450px;
+  overflow: visible;
+  animation: heartbeat 1.5s ease-in-out infinite 7s;
+}
+
+/* GARIS LUAR LOVE */
+
+.outline {
+  fill: transparent;
+  stroke: #ff174f;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+
+  filter:
+    drop-shadow(0 0 10px #ff174f)
+    drop-shadow(0 0 20px #ff174f);
+
+  animation:
+    draw 3s ease forwards,
+    shining 1.5s infinite alternate 5s;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* EFEK BERSINAR */
+
+@keyframes shining {
+  from {
+    filter: drop-shadow(0 0 10px #ff174f);
+  }
+
+  to {
+    filter:
+      drop-shadow(0 0 20px #ff174f)
+      drop-shadow(0 0 40px #ff1493)
+      drop-shadow(0 0 70px #ff0055);
+  }
+}
+
+/* GARIS PENGISI */
+
+.fill-line {
+  stroke: #ff4d91;
+  stroke-width: 2;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px #ff174f);
+
+  animation: fillHeart 1s ease forwards;
+}
+
+@keyframes fillHeart {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* TULISAN KAMILA */
+
+.name {
+  fill: white;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 3px;
+
+  opacity: 0;
+
+  filter:
+    drop-shadow(0 0 8px #ff1493)
+    drop-shadow(0 0 15px #ff174f);
+
+  animation: showName 2s ease forwards;
+  animation-delay: 7s;
+}
+
+@keyframes showName {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* LOVE BERDENYUT */
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+/* TULISAN BAWAH */
+
+.subtitle {
+  color: pink;
+  font-size: 14px;
+  letter-spacing: 3px;
+  margin-top: 25px;
+
+  opacity: 0;
+  animation: showName 2s ease forwards;
+  animation-delay: 8s;
+
+  text-shadow: 0 0 15px #ff1493;
+}
