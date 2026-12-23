@@ -1,154 +1,163 @@
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  background: #030003;
-  overflow: hidden;
-  font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    color: white;
+    background: #190c20;
 }
 
-.scene {
-  width: 100%;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background: radial-gradient(
-    circle,
-    #25000f 0%,
-    #0a0005 50%,
-    #000000 100%
-  );
+/* BACKGROUND */
+.page {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+    background: radial-gradient(circle, #652044, #190c20);
+    transition: 1s;
 }
 
-svg {
-  width: 90%;
-  max-width: 450px;
-  overflow: visible;
-  animation: heartbeat 1.5s ease-in-out infinite 7s;
+.hidden {
+    display: none;
 }
 
-/* GARIS LUAR LOVE */
-
-.outline {
-  fill: transparent;
-  stroke: #ff174f;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
-
-  filter:
-    drop-shadow(0 0 10px #ff174f)
-    drop-shadow(0 0 20px #ff174f);
-
-  animation:
-    draw 3s ease forwards,
-    shining 1.5s infinite alternate 5s;
+/* INTRO */
+.big-love {
+    font-size: 130px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 25px #ff4d91);
+    animation: beat 1.2s infinite;
 }
 
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.25); }
 }
 
-/* EFEK BERSINAR */
-
-@keyframes shining {
-  from {
-    filter: drop-shadow(0 0 10px #ff174f);
-  }
-
-  to {
-    filter:
-      drop-shadow(0 0 20px #ff174f)
-      drop-shadow(0 0 40px #ff1493)
-      drop-shadow(0 0 70px #ff0055);
-  }
+.intro-text {
+    margin-top: 30px;
+    letter-spacing: 3px;
+    font-size: 15px;
 }
 
-/* GARIS PENGISI */
-
-.fill-line {
-  stroke: #ff4d91;
-  stroke-width: 2;
-  opacity: 0;
-  filter: drop-shadow(0 0 6px #ff174f);
-
-  animation: fillHeart 1s ease forwards;
+.hint {
+    margin-top: 15px;
+    opacity: .7;
+    font-size: 12px;
 }
 
-@keyframes fillHeart {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+/* BIRTHDAY */
+.title {
+    font-size: 35px;
+    color: #ff9fc5;
+    text-shadow: 0 0 15px #ff4d91;
+    animation: muncul 1.5s ease;
 }
 
-/* TULISAN KAMILA */
-
-.name {
-  fill: white;
-  font-size: 25px;
-  font-weight: bold;
-  letter-spacing: 3px;
-
-  opacity: 0;
-
-  filter:
-    drop-shadow(0 0 8px #ff1493)
-    drop-shadow(0 0 15px #ff174f);
-
-  animation: showName 2s ease forwards;
-  animation-delay: 7s;
+.cake {
+    font-size: 85px;
+    margin: 20px;
+    animation: beat 2s infinite;
 }
 
-@keyframes showName {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
+.description {
+    max-width: 380px;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 15px 0;
 }
 
-/* LOVE BERDENYUT */
-
-@keyframes heartbeat {
-  0%, 100% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.06);
-  }
+/* BUTTON */
+.btn {
+    padding: 14px 35px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 30px;
+    color: #e84378;
+    background: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff4d91;
+    transition: .3s;
 }
 
-/* TULISAN BAWAH */
+.btn:hover {
+    transform: scale(1.1);
+    background: #ffe1eb;
+}
 
-.subtitle {
-  color: pink;
-  font-size: 14px;
-  letter-spacing: 3px;
-  margin-top: 25px;
+/* PESAN CINTA */
+.message-box {
+    max-width: 400px;
+    padding: 30px 25px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.1);
+    border: 1px solid #ffffff50;
+    backdrop-filter: blur(12px);
+    animation: muncul 1s ease;
+}
 
-  opacity: 0;
-  animation: showName 2s ease forwards;
-  animation-delay: 8s;
+.message-box h1 {
+    color: #ff9fc5;
+    margin-bottom: 20px;
+}
 
-  text-shadow: 0 0 15px #ff1493;
+.message-box p {
+    font-size: 15px;
+    line-height: 2;
+}
+
+.flowers {
+    font-size: 40px;
+    margin-top: 20px;
+}
+
+/* ANIMASI */
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* LOVE BERTERBANGAN */
+.float {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: terbang 6s linear forwards;
+    z-index: 9;
+}
+
+@keyframes terbang {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 10;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
 }

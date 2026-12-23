@@ -2,52 +2,89 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>For Kamila ❤️</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="scene">
+    <!-- HALAMAN INTRO -->
+    <section class="page" id="intro">
+        <div class="big-love" onclick="nextPage('intro','birthday')">
+            ❤️
+        </div>
 
-    <svg viewBox="0 0 300 280">
+        <div class="intro-text">
+            hadiah kecil untuk mu
+        </div>
 
-      <defs>
-        <clipPath id="heartClip">
-          <path id="heartShape"
-            d="M150 255
-            C120 220 15 150 15 85
-            C15 15 105 5 150 85
-            C195 5 285 15 285 85
-            C285 150 180 220 150 255 Z"/>
-        </clipPath>
-      </defs>
+        <div class="hint">
+            Tap the heart to open ♡
+        </div>
+    </section>
 
-      <!-- LOVE GARIS LUAR -->
-      <path class="outline"
-        d="M150 255
-        C120 220 15 150 15 85
-        C15 15 105 5 150 85
-        C195 5 285 15 285 85
-        C285 150 180 220 150 255 Z"/>
 
-      <!-- GARIS PENGISI LOVE -->
-      <g id="fillLines" clip-path="url(#heartClip)"></g>
+    <!-- HALAMAN ULANG TAHUN -->
+    <section class="page hidden" id="birthday">
 
-      <!-- TULISAN KAMILA -->
-      <text x="150" y="145"
-        class="name"
-        text-anchor="middle">
-        KAMILA
-      </text>
+        <h1 class="title">SELAMAT ULANG TAHUN!</h1>
 
-    </svg>
+        <div class="cake">🎂</div>
 
-    <p class="subtitle">You Are My Everything ❤️</p>
+        <h2>buat Kamu Sayangku ❤️</h2>
 
-  </div>
+        <p class="description">
+            Selamat ulang tahun, orang sepesial di hidup akuuu
+            <br><br>
+            Hari ini adalah hari yang sangat indah,
+            karena seseorang yang begitu berharga
+            sedang merayakan hari kelahirannya.
+            <br><br>
+            Semoga panjang umur, sehat selalu,
+            dan semua mimpimu menjadi kenyataan.
+        </p>
 
-  <script src="script.js"></script>
+        <button class="btn"
+        onclick="nextPage('birthday','message')">
+            ADA LAGI ❤️
+        </button>
+
+    </section>
+
+
+    <!-- HALAMAN PESAN CINTA -->
+    <section class="page hidden" id="message">
+
+        <div class="message-box">
+
+            <h1>pesan cinta dariku 💗</h1>
+
+            <p>
+                Terima kasih sudah hadir dalam hidupku.
+                <br><br>
+                Aku berharap kamu selalu menemukan
+                kebahagiaan dalam setiap langkahmu.
+                <br><br>
+                Jangan pernah merasa sendiri,
+                karena aku akan selalu ada buat kamu.
+                <br><br>
+                Semoga hari ini menjadi kenangan
+                yang indah untukmu.
+                <br><br>
+                <b>I LOVE YOU SAYANHKUU ❤️</b>
+                <br><br>
+                <b>26 DESEMBER 2026</b>
+            </p>
+
+            <div class="flowers">
+                💐 💗 💐
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
 </body>
 </html>

@@ -1,26 +1,53 @@
 
-const group = document.getElementById("fillLines");
+// PINDAH HALAMAN
+function nextPage(current, next) {
 
-// Membuat garis-garis pengisi love
-for (let i = 0; i < 35; i++) {
+    let oldPage = document.getElementById(current);
+    let newPage = document.getElementById(next);
 
-  const line = document.createElementNS(
-    "http://www.w3.org/2000/svg",
-    "line"
-  );
+    oldPage.style.opacity = "0";
 
-  const y = 15 + i * 7;
+    setTimeout(() => {
 
-  line.setAttribute("x1", "0");
-  line.setAttribute("y1", y);
+        oldPage.classList.add("hidden");
 
-  line.setAttribute("x2", "300");
-  line.setAttribute("y2", y);
+        newPage.classList.remove("hidden");
+        newPage.style.opacity = "0";
 
-  line.setAttribute("class", "fill-line");
+        setTimeout(() => {
+            newPage.style.opacity = "1";
+        }, 50);
 
-  line.style.animationDelay =
-    (3 + i * 0.12) + "s";
-
-  group.appendChild(line);
+    }, 700);
 }
+
+
+// ANIMASI LOVE BERTERBANGAN
+function createLove() {
+
+    let love = document.createElement("div");
+
+    love.className = "float";
+
+    love.innerHTML = ["❤️", "💗", "💕", "💖", "💘","I LOVE YOU","SELAMAT SAYANG🤭🤭"][
+        Math.floor(Math.random() * 7)
+    ];
+
+    love.style.left = Math.random() * 100 + "vw";
+
+    love.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    love.style.animationDuration =
+        (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(love);
+
+    setTimeout(() => {
+        love.remove();
+    }, 9000);
+}
+
+
+// JALANKAN ANIMASI OTOMATIS
+setInterval(createLove, 350);
